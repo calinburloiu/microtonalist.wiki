@@ -16,13 +16,13 @@
 * The user presses down arrow key for example.
 * The keyboard event is caught at a list UI control ancestor so it doesn't matter if the list does not have the focus.
 * The listener method for the keyboard event is called in `TuningListViewModel` which publishes a `ChangeTuningEvent`.
-* Same as above, `TuningSession` subscribed to `ChangeTuningEvent` etc.
+* Same as in [User changes the selected tuning via mouse](#User-changes-the-selected-tuning-via-mouse), "`TuningSession` subscribed to `ChangeTuningEvent` [...]".
 
 ## User triggers a tuning change via MIDI
 
 * The user presses the middle pedal of their piano for example which is configured to switch to the next tuning and the MIDI CC message is sent.
 * `TuningChangeProcessor` uses its `TuningChanger` `Plugin` which decides `NextTuningChange`. It publishes a `ChangeTuningEvent`.
-* Same as above, `TuningSession` subscribed to `ChangeTuningEvent` etc.
+* Same as in [User changes the selected tuning via mouse](#User-changes-the-selected-tuning-via-mouse), "`TuningSession` subscribed to `ChangeTuningEvent` [...]".
 
 ## Tuning keyboard widget is updated from the domain model
 
