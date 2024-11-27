@@ -1,4 +1,4 @@
-## Tuning list is updated in the domain model
+## Tuning list is updated from the domain model
 
 * When the `Composition` is updated, `CompositionSession` publishes a `CompositionUpdatedEvent`.
 * `TuningSession` subscribed to `CompositionUpdatedEvent` and receives it. It updates its `tunings` and `tuningIndex` members and publishes a `TuningsUpdatedEvent` which contains both `tunings` and `tuningIndex`.
@@ -23,3 +23,16 @@
 * The user presses the middle pedal of their piano for example which is configured to switch to the next tuning and the MIDI CC message is sent.
 * `TuningChangeProcessor` uses its `TuningChanger` `Plugin` which decides `NextTuningChange`. It publishes a `ChangeTuningEvent`.
 * Same as above, `TuningSession` subscribed to `ChangeTuningEvent` etc.
+
+## Tuning keyboard widget is updated from the domain model
+
+* Same as in [Tuning list is updated from the domain model](#Tuning-list-is-updated-from-the-domain-model), "`TuningSession`  [...] publishes a `TuningsUpdatedEvent` which contains both `tunings` and `tuningIndex`".
+* `TuningKeyboardViewModel` subscribed to `TuningsUpdatedEvent` and receives it. It updated the tuning for each pitch class key with `tunings(tuningIndex)`.
+
+## An invalid composition is read
+
+* The user opens a composition or the current composition is refreshed and the file read or one of its dependencies is invalid.
+* The reading of the composition occurs in `CompositionSession` by calling `CompositionRepo#readAsync`.
+* `CompositionSession` intercepts the error and does not update the current composition. Instead publishes an `InvalidCompositionEvent` with details about the error.
+* The UI (probably the main scene) subscribed to `InvalidCompositionEvent` and receives it. It shows a modal dialog with details about the error.
+* When the dialog is dismissed the previously loaded composition (if any) is still loaded and the user may continue to use it. Although it might not be on the disk, it is still loaded in memory.
