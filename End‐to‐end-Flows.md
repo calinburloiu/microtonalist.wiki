@@ -1,3 +1,17 @@
+# Setup View
+
+## User updates tracks setup from tracks file
+
+## User updates tracks setup from UI
+
+# Scale View
+
+## User updates a scale from UI
+
+# Compose View
+
+## User updates a composition from UI
+
 # Play View
 
 ## Tuning list is updated from the domain model
@@ -42,18 +56,3 @@ TODO via Refresh command or by changing a composition file or one of its depende
 * `CompositionSession` intercepts the error and does not update the current composition. Instead publishes an `InvalidCompositionEvent` with details about the error.
 * The UI (probably the main scene) subscribed to `InvalidCompositionEvent` and receives it. It shows a modal dialog with details about the error.
 * When the dialog is dismissed the previously loaded composition (if any) is still loaded and the user may continue to use it. Although it might not be on the disk, it is still loaded in memory.
-
-# Setup View
-
-## User updates tracks setup from tracks file
-
-## User updates tracks setup from UI
-
-# Edit View
-
-## User updates a composition from UI
-
-# Scale View
-
-## User updates a scale from UI
-
