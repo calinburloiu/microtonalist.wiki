@@ -1,3 +1,5 @@
+# Play View
+
 ## Tuning list is updated from the domain model
 
 * When the `Composition` is updated, `CompositionSession` publishes a `CompositionUpdatedEvent`.
@@ -29,6 +31,10 @@
 * Same as in [Tuning list is updated from the domain model](#Tuning-list-is-updated-from-the-domain-model), "`TuningSession`  [...] publishes a `TuningsUpdatedEvent` which contains both `tunings` and `tuningIndex`".
 * `TuningKeyboardViewModel` subscribed to `TuningsUpdatedEvent` and receives it. It updated the tuning for each pitch class key with `tunings(tuningIndex)`.
 
+## User refreshes a composition
+
+TODO via Refresh command or by changing a composition file or one of its dependencies.
+
 ## An invalid composition is read
 
 * The user opens a composition or the current composition is refreshed and the file read or one of its dependencies is invalid.
@@ -36,3 +42,18 @@
 * `CompositionSession` intercepts the error and does not update the current composition. Instead publishes an `InvalidCompositionEvent` with details about the error.
 * The UI (probably the main scene) subscribed to `InvalidCompositionEvent` and receives it. It shows a modal dialog with details about the error.
 * When the dialog is dismissed the previously loaded composition (if any) is still loaded and the user may continue to use it. Although it might not be on the disk, it is still loaded in memory.
+
+# Setup View
+
+## User updates tracks setup from tracks file
+
+## User updates tracks setup from UI
+
+# Edit View
+
+## User updates a composition from UI
+
+# Scale View
+
+## User updates a scale from UI
+
