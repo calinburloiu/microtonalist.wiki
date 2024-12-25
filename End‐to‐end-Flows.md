@@ -23,22 +23,22 @@
 ## User changes the selected tuning via mouse
 
 * The user selects a tuning from the tuning list in the UI with their mouse (the keyboard arrow manipulation is treated in another section). The UI is thus optimistically updated.
-* The listener method for the selected index is called in `TuningListViewModel` which publishes a `ChangeTuningEvent`.
-* `TuningSession` subscribed to `ChangeTuningEvent` and receives it. It updated the current tuning and publishes a `TuningChangedEvent` with a confirmation.
+* The listener method for the selected index is called in `TuningListViewModel` which calls `TuningService#changeTuning`.
+* `TuningService` updates the `TuningSession` from the business thread. The latter updates the current tuning and publishes a `TuningChangedEvent` with a confirmation.
 * `TuningListViewModel` subscribed to `TuningChangedEvent` and receives it. It confirms the update of the currently selected tuning or amends it with a different one if the domain model decided so.
 
 ## User changes the selected tuning via up/down arrow keys
 
 * The user presses down arrow key for example.
 * The keyboard event is caught at a list UI control ancestor so it doesn't matter if the list does not have the focus.
-* The listener method for the keyboard event is called in `TuningListViewModel` which publishes a `ChangeTuningEvent`.
-* Same as in [User changes the selected tuning via mouse](#User-changes-the-selected-tuning-via-mouse), "`TuningSession` subscribed to `ChangeTuningEvent` [...]".
+* The listener method for the keyboard event is called in `TuningListViewModel` which calls `TuningService#changeTuning`.
+* Same as in [User changes the selected tuning via mouse](#User-changes-the-selected-tuning-via-mouse), "`TuningService` updates the `TuningSession` [...]".
 
 ## User triggers a tuning change via MIDI
 
 * The user presses the middle pedal of their piano for example which is configured to switch to the next tuning and the MIDI CC message is sent.
-* `TuningChangeProcessor` uses its `TuningChanger` `Plugin` which decides `NextTuningChange`. It publishes a `ChangeTuningEvent`.
-* Same as in [User changes the selected tuning via mouse](#User-changes-the-selected-tuning-via-mouse), "`TuningSession` subscribed to `ChangeTuningEvent` [...]".
+* `TuningChangeProcessor` uses its `TuningChanger` `Plugin` which decides `NextTuningChange`. It calls `TuningService#changeTuning`.
+* Same as in [User changes the selected tuning via mouse](#User-changes-the-selected-tuning-via-mouse), "`TuningService` updates the `TuningSession` [...]".
 
 ## Tuning keyboard widget is updated from the domain model
 
