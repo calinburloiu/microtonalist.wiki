@@ -1,8 +1,18 @@
 # Setup View
 
-## User updates tracks setup from tracks file
+## User updates track setup from tracks file
 
-## User updates tracks setup from UI
+* `TrackSetupService#readTracks` is called with URI.
+* `TrackSetupSession` is requested to read a tracks file.
+* The `Track`s instances are synchronized with the information from the file by using `TrackManager`.
+* `TrackSetupSession` publishes `TracksUpdatedEvent`.
+* `TrackSetupViewModel` subscribed from UI to `TracksUpdatedEvent` and updated the GUI-bound properties.
+
+## User updates track setup from UI
+
+* Update methods from `TrackSetupService` are called.
+* `TrackSetupSession` is updated.
+* Same as in [User updates track setup from tracks file](#User-updates-track-setup-from-tracks-file), "The `Track`s instances are synchronized [...]".
 
 # Scale View
 
