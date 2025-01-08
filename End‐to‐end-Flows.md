@@ -1,3 +1,19 @@
+# Core Flows
+
+## User opens a composition
+
+* A file open is triggered from GUI or when the app starts.
+* `CompositionService#open` is called which publishes code to run on business thread.
+* `CompositionSession#read` is called which in turns calls `CompositionRepo#readAsync`. The `Future` returned is collected on the business thread via `Businessync` and is used to update `CompositionSession` with a new current composition.
+* `TuningSession#updateTunings` is called to update it with the new tuning list. The latter updates the current tuning and publishes a `TuningChangedEvent`.
+* Same as in [User changes the selected tuning via mouse](#User-changes-the-selected-tuning-via-mouse), "`TuningListViewModel` subscribed to `TuningChangedEvent` [...]".
+
+## User refreshes a composition
+
+* A _refresh_ may happen via Refresh command or by changing a composition file or one of its dependencies. The difference between them is that the former performs a forced refresh by clearing all caches which every composition dependency to be read again.
+* `CompositionService#refresh` is called is which publishes code to run on business thread. The Refresh command sets a special parameter that triggers the invalidation of caches. TODO Detail cache invalidation flow.
+* Same as in [User opens a composition](#User-opens-a-composition), "`CompositionSession#read` is called [...]".
+
 # Setup View
 
 ## User updates track setup from tracks file
@@ -54,10 +70,6 @@
 
 * Same as in [Tuning list is updated from the domain model](#Tuning-list-is-updated-from-the-domain-model), "`TuningSession`  [...] publishes a `TuningsUpdatedEvent` which contains both `tunings` and `tuningIndex`".
 * `TuningKeyboardViewModel` subscribed to `TuningsUpdatedEvent` and receives it. It updated the tuning for each pitch class key with `tunings(tuningIndex)`.
-
-## User refreshes a composition
-
-TODO via Refresh command or by changing a composition file or one of its dependencies.
 
 ## An invalid composition is read
 
