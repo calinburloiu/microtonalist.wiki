@@ -1,17 +1,23 @@
-# Core Flows
+# Common Flows
+
+## Domain model updates selected tuning in GUI
+
+* A tuning change occurs in `TuningSession` and a `TuningChangedEvent` is published via `Businessync`.
+* `TuningListViewModel` subscribed to `TuningsUpdatedEvent` and receives it. It updates its `tuningListProperty` which is bound to the list UI control with tunings. Both the elements of the list and the current selection may be modified.
+
+# Main Flows
 
 ## User opens a composition
 
 * A file open is triggered from GUI or when the app starts.
-* `CompositionService#open` is called which publishes code to run on business thread.
-* `CompositionSession#read` is called which in turns calls `CompositionRepo#readAsync`. The `Future` returned is collected on the business thread via `Businessync` and is used to update `CompositionSession` with a new current composition.
-* `TuningSession#updateTunings` is called to update it with the new tuning list. The latter updates the current tuning and publishes a `TuningChangedEvent`.
-* Same as in [User changes the selected tuning via mouse](#User-changes-the-selected-tuning-via-mouse), "`TuningListViewModel` subscribed to `TuningChangedEvent` [...]".
+* `CompositionService#open` is called which submits code to be run on business thread.
+* `CompositionSession#read` is called which in turns calls `CompositionRepo#readAsync`. The `Future` returned is collected on the business thread via `Businessync#run` and is used to update `CompositionSession` with a new current composition.
+* [Tuning list is updated from the domain model](#Tuning-list-is-updated-from-the-domain-model)
 
 ## User refreshes a composition
 
-* A _refresh_ may happen via Refresh command or by changing a composition file or one of its dependencies. The difference between them is that the former performs a forced refresh by clearing all caches which every composition dependency to be read again.
-* `CompositionService#refresh` is called is which publishes code to run on business thread. The Refresh command sets a special parameter that triggers the invalidation of caches. TODO Detail cache invalidation flow.
+* A _refresh_ may happen via Refresh command or by changing a composition file or one of its dependencies. The difference between them is that the former performs a forced refresh by clearing from all caches the resources used in the composition. This causes every composition resource dependency to be read again.
+* `CompositionService#refresh` is called is which submits code to be run on business thread. The Refresh command requests to `handle` via `Businessync` a `InvalidateCacheEvent` for every resource dependency of the composition.
 * Same as in [User opens a composition](#User-opens-a-composition), "`CompositionSession#read` is called [...]".
 
 # Setup View
@@ -34,17 +40,24 @@
 
 ## User updates a scale from UI
 
+* When the user updates a scale from the UI, `ScaleViewModel` calls `ScaleService#updateScale`.
+* `ScaleService` updates the `ScaleRegistry` from the business thread. The latter publishes a `ScaleUpdatedEvent`.
+* `CompositionSession` subscribed to `ScaleUpdatedEvent` and updates the composition.
+* Tunings are updated, see [User opens a composition](#User-opens-a-composition).
+* `ScaleViewModel` subscribed to `ScaleUpdatedEvent` and confirms the change.
+
 # Compose View
 
 ## User updates a composition from UI
+
+...
 
 # Play View
 
 ## Tuning list is updated from the domain model
 
-* When the `Composition` is updated, `CompositionSession` publishes a `CompositionUpdatedEvent`.
-* `TuningSession` subscribed to `CompositionUpdatedEvent` and receives it. It updates its `tunings` and `tuningIndex` members and publishes a `TuningsUpdatedEvent` which contains both `tunings` and `tuningIndex`.
-* `TuningListViewModel` subscribed to `TuningsUpdatedEvent` and receives it. It updates its `tuningListProperty` which is bound to the list UI control with tunings. Both the elements of the list and the current selection may be modified.
+* When the `Composition` is updated, `TuningService#updateTunings` is called which updates `TuningSession` with the new tuning list. The latter updates the current tuning and publishes a `TuningChangedEvent`.
+* [Domain model updates selected tuning in GUI](#Domain-model-updates-selected-tuning-in-GUI)
 
 ## User changes the selected tuning via mouse
 
