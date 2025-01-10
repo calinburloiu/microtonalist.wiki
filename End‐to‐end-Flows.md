@@ -5,6 +5,11 @@
 * A tuning change occurs in `TuningSession` and a `TuningChangedEvent` is published via `Businessync`.
 * `TuningListViewModel` subscribed to `TuningsUpdatedEvent` and receives it. It updates its `tuningListProperty` which is bound to the list UI control with tunings. Both the elements of the list and the current selection may be modified.
 
+## Domain model updates the tunings
+
+* When the `Composition` is updated, `TuningService#updateTunings` is called which updates `TuningSession` with the new tuning list. The latter updates the current tuning and publishes a `TuningChangedEvent`.
+* [Domain model updates selected tuning in GUI](#Domain-model-updates-selected-tuning-in-GUI)
+
 # Main Flows
 
 ## User opens a composition
@@ -12,7 +17,7 @@
 * A file open is triggered from GUI or when the app starts.
 * `CompositionService#open` is called which submits code to be run on business thread.
 * `CompositionSession#read` is called which in turns calls `CompositionRepo#readAsync`. The `Future` returned is collected on the business thread via `Businessync#run` and is used to update `CompositionSession` with a new current composition.
-* [Tuning list is updated from the domain model](#Tuning-list-is-updated-from-the-domain-model)
+* [Domain model updates the tunings](#Domain-model-updates-the-tunings)
 
 ## User refreshes a composition
 
@@ -54,11 +59,6 @@
 
 # Play View
 
-## Tuning list is updated from the domain model
-
-* When the `Composition` is updated, `TuningService#updateTunings` is called which updates `TuningSession` with the new tuning list. The latter updates the current tuning and publishes a `TuningChangedEvent`.
-* [Domain model updates selected tuning in GUI](#Domain-model-updates-selected-tuning-in-GUI)
-
 ## User changes the selected tuning via mouse
 
 * The user selects a tuning from the tuning list in the UI with their mouse (the keyboard arrow manipulation is treated in another section). The UI is thus optimistically updated.
@@ -81,7 +81,7 @@
 
 ## Tuning keyboard widget is updated from the domain model
 
-* Same as in [Tuning list is updated from the domain model](#Tuning-list-is-updated-from-the-domain-model), "`TuningSession`  [...] publishes a `TuningsUpdatedEvent` which contains both `tunings` and `tuningIndex`".
+* Same as in [Domain model updates the tunings](#Domain-model-updates-the-tunings), "`TuningSession`  [...] publishes a `TuningsUpdatedEvent` which contains both `tunings` and `tuningIndex`".
 * `TuningKeyboardViewModel` subscribed to `TuningsUpdatedEvent` and receives it. It updated the tuning for each pitch class key with `tunings(tuningIndex)`.
 
 ## An invalid composition is read
