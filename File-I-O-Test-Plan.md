@@ -31,4 +31,4 @@ Repeat all of the above for:
     * [ ] set to relative
     * [ ] set to absolute
 
-You can use [format/src/test/resources/format/file-io-test-01.mtlist](format/src/test/resources/format/file-io-test-01.mtlist) from the repository as a starting point for doing the test plan.
+You can use `format/src/test/resources/format/file-io-test-01.mtlist` from the repository as a starting point for doing the test plan.
